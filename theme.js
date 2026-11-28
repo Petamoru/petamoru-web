@@ -28,7 +28,7 @@ const apply = (value) => {
   meta.content = value ?? "light dark";
 };
 
-const toggleTheme = (button) => {
+const toggleTheme = (origin) => {
   const target = rendered() === "dark" ? "light" : "dark";
   const system = systemDark.matches ? "dark" : "light";
   const value = target === system ? null : target;
@@ -39,7 +39,7 @@ const toggleTheme = (button) => {
     return;
   }
 
-  const box = button.getBoundingClientRect();
+  const box = origin.getBoundingClientRect();
   const x = box.left + box.width / 2;
   const y = box.top + box.height / 2;
   const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
@@ -54,8 +54,9 @@ const toggleTheme = (button) => {
   });
 };
 
-document.querySelectorAll(".theme-toggle").forEach((button) => {
-  button.addEventListener("click", () => toggleTheme(button));
+document.addEventListener("click", (event) => {
+  const button = event.target.closest(".theme-toggle");
+  if (button) toggleTheme(button);
 });
 
 addEventListener("storage", (event) => {
