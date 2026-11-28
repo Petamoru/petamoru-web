@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.petamoru.debug",
+      "sha256_cert_fingerprints": [
+        "48:56:DC:64:34:FE:11:94:34:5B:5E:F9:38:9B:2D:21:38:19:2B:CA:59:9C:CB:A9:97:DA:54:D8:E1:40:9F:31"
+      ]
+    }
+  }
+]
