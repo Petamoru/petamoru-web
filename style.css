@@ -695,3 +695,5 @@ th, tbody tr:nth-child(even) { background: var(--surface); }
   .desktop-index p { margin: 0.75rem 1.25rem 0.25rem; font-weight: 700; }
   .mobile-index { display: none; }
 }
+
+.join-code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 2rem; font-weight: 700; letter-spacing: 0.12em; }
