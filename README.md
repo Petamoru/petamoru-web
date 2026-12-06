@@ -10,8 +10,11 @@ Petamoru’s static site (landing page, legal center and email confirmation page
 | Terms | `/terms` | `/es/terms` | `terms.html`, `es/terms.html` |
 | Account deletion | `/delete-account` | `/es/delete-account` | `delete-account.html`, `es/delete-account.html` |
 | Email confirmed | `/email-confirmed` | `/es/email-confirmed` | `email-confirmed.html`, `es/email-confirmed.html`, `email-confirmed.js` |
+| Invite link | `/join/<CODE>` | (Spanish only) | `404.html`, `join.js` |
 
 The privacy and terms paths are the URLs the app links to (CA-1.2.2 of the app spec), so they must not change. `/email-confirmed` is where the sign-up confirmation email of Supabase Auth redirects: it must stay in the Auth redirect allow-list of each Supabase project. It switches to Spanish when the browser prefers it (unless `?lang=en`), shows the expired-link message when the URL carries `error` or `error_code`, and removes the query and fragment from the address bar. GitHub Pages serves the documents at extensionless URLs. Language selection links to the equivalent page. Keep both versions, their section IDs, dates, and language alternates in sync. The light and dark palettes follow the device preference.
+
+`/join/<CODE>` is the invite link the app shares (app spec CA-1.3.3, CA-1.3.12). GitHub Pages serves `404.html` for any path without a file, so `join.js` reads the code from the path: it accepts 8 characters (A–Z without I and O, 2–9), with or without the hyphen and in any case. On Android it redirects to `https://play.google.com/store/apps/details?id=com.petamoru&referrer=join%3DXXXX-XXXX`; anywhere else it shows the code and “Disponible en Google Play”; an invalid code shows an error. Any other missing path shows “Página no encontrada”. The page is Spanish only and has no analytics, cookies nor third-party scripts. The app opens `/join` as an App Link, so the page is only seen without the app. The contract lives in the app repo (`docs/release/join-page.md`).
 
 ## Preview
 
