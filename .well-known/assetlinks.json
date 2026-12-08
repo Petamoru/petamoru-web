@@ -8,5 +8,17 @@
         "48:56:DC:64:34:FE:11:94:34:5B:5E:F9:38:9B:2D:21:38:19:2B:CA:59:9C:CB:A9:97:DA:54:D8:E1:40:9F:31"
       ]
     }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.petamoru",
+      "sha256_cert_fingerprints": [
+        "0C:E9:2E:6D:72:B4:BD:28:4A:F2:7A:0F:2E:69:02:B5:3B:96:4B:9C:AB:06:82:BD:C2:3E:93:0B:2D:25:DE:9E",
+        "65:47:DD:9E:C2:07:D9:FE:4C:9D:96:DC:80:77:C7:72:6B:E9:77:68:72:B5:86:DC:36:88:06:05:72:25:09:3C",
+        "EB:2B:DA:55:D6:DC:D3:76:14:CB:22:11:5D:BC:16:B4:59:34:94:A0:34:4D:9C:D2:99:D3:17:8C:59:E4:5F:DC"
+      ]
+    }
   }
 ]
