@@ -39,7 +39,7 @@
     <div class="page-heading">
       <a class="kicker" href="/legal">Legal center</a>
       <h1>Privacy policy</h1>
-      <p>Last updated · <time datetime="2026-11-27">27 November 2026</time></p>
+      <p>Last updated · <time datetime="2026-12-08">8 December 2026</time></p>
       <nav class="legal-tabs" aria-label="Legal documents">
         <a href="/privacy" aria-current="page">Privacy</a>
         <a href="/terms">Terms</a>
@@ -110,6 +110,7 @@
           <li>Households you create or join, your role in each household, and join requests and invitation codes.</li>
           <li>Pet and care data, including names, species and other profile details, medication schedules and doses, meals, walks, weights, notes, vaccinations and vet appointments.</li>
           <li>Who made each entry and when, so other household members can see it.</li>
+          <li>A photo of a pet, if you choose one. You pick it from your gallery and crop it in the app; it is resized on your device and its location and camera metadata (EXIF) are removed before it is uploaded. Photos are optional.</li>
         </ul>
         <p>Please avoid including sensitive personal data, such as a person’s health information, in notes or other free-text fields.</p>
         <h3>Technical data</h3>
@@ -119,7 +120,7 @@
           <li><strong>Crash reports:</strong> if the app unexpectedly closes or encounters an error, a report containing your device model, operating system and app versions, and technical error details is sent with an installation identifier and your internal user identifier, a random code that does not reveal who you are. These reports do not include your email, name or the contents of your entries.</li>
         </ul>
         <h3>What we don’t collect</h3>
-        <p>We don’t access your location, contacts, photos or microphone. We don’t use advertising or cross-app or cross-site tracking tools.</p>
+        <p>We don’t access your location, contacts or microphone, and the app doesn’t read your photo library: it only receives the picture you choose. We don’t use advertising or cross-app or cross-site tracking tools.</p>
         <h3>Data on your device</h3>
         <p>The app stores a copy of your household data on your device for offline use. In guest mode, data is stored on your device and on our servers under your guest identifier.</p>
 
@@ -144,6 +145,7 @@
         <h2 id="recipients">4. Who can see your data</h2>
         <h3>Members of your households</h3>
         <p>Household members can see your display name and initial, your role and the entries you make there. Your account email address is hidden from other members. Household administrators can also see join requests.</p>
+        <p>Household members can see the photos of the household’s pets. Photos are stored in a private storage area of our database provider (Supabase, EU) that only members can read.</p>
         <h3>Service providers</h3>
         <p>We use the following providers for the listed functions:</p>
         <div class="table-wrap" role="region" aria-label="App service providers" tabindex="0">
@@ -153,7 +155,7 @@
               <tr><th scope="col">Provider</th><th scope="col">Purpose</th><th scope="col">Location or entities</th></tr>
             </thead>
             <tbody>
-              <tr><td>Supabase, Inc.</td><td>Database, authentication and account emails for verification and password recovery.</td><td>Servers in the European Union.</td></tr>
+              <tr><td>Supabase, Inc.</td><td>Database, pet photo storage, authentication and account emails for verification and password recovery.</td><td>Servers in the European Union.</td></tr>
               <tr><td>Google (Firebase Cloud Messaging)</td><td>Delivers notifications to your device.</td><td>Google Ireland Ltd. and Google LLC (United States).</td></tr>
               <tr><td>Google (Firebase Crashlytics)</td><td>App crash reports.</td><td>Google Ireland Ltd. and Google LLC (United States).</td></tr>
             </tbody>
@@ -171,6 +173,7 @@
           <li><strong>Guest mode:</strong> a guest that has not used the app for 30 days is deleted automatically, together with its household.</li>
           <li><strong>Notification tokens:</strong> deleted when they have not been refreshed for 60 days, or as soon as the notification service reports them as invalid.</li>
           <li><strong>Invitation codes and failed attempts:</strong> codes are deleted 24 hours after they expire or are revoked, and failed attempts 24 hours after they happen. Join requests expire after 7 days.</li>
+          <li><strong>Pet photos:</strong> kept while the pet exists. If you replace or remove a photo, or the pet, its household or your account is deleted, the file is deleted from our storage within about 24 hours.</li>
           <li><strong>Crash reports:</strong> kept for up to 90 days.</li>
         </ul>
         <p>Technical backups held by our database provider may contain data until they are overwritten in their regular cycle.</p>
