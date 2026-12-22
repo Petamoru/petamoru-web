@@ -8,7 +8,7 @@ Petamoru’s static site (landing page, legal center and email confirmation page
 - The site has a single light appearance; there is no dark theme.
 - The symbol is the one approved for the app (Petamoru/petamoru#1952): the full drawing in the header, footer and `apple-touch-icon.png`, and the simplified one (E-Small) in `icon.svg` and `favicon.png`.
 - `img/app/en/` and `img/app/es/` are captures of the real app on a phone with a test account.
-- `img/logo.png`, `img/logo-dark.png`, `img/email-icon.png` and `img/email-icon-dark.png` are not used by any page, but the Supabase Auth emails load them from here (`backend/supabase/templates` in the app repo): do not remove or rename them.
+- `img/email/` holds the header of each Supabase Auth email (`backend/supabase/templates` in the app repo), and the emails also load `fonts/Outfit-Variable.woff2`: do not remove or rename them. `img/logo.png`, `img/logo-dark.png`, `img/email-icon.png` and `img/email-icon-dark.png` belong to the previous emails, which people may still open.
 
 | Page | English (default) | Spanish | Source files |
 | --- | --- | --- | --- |
