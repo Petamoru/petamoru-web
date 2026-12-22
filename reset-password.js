@@ -1,6 +1,6 @@
 (function () {
   // Publishable keys are public by design; Row Level Security protects the data.
-  var PRODUCTION = { url: "", key: "" };
+  var PRODUCTION = { url: "https://qhmnmunwzcaeilxfldlf.supabase.co", key: "sb_publishable_blkYYb3yGdjRQ2tXOpSrSA_cOBMXrno" };
   var STAGING = { url: "https://mhtvwvvaosghclwhufpb.supabase.co", key: "sb_publishable_fdN2Ah3_v8RvHSfonooltA_F89Te7r_" };
   var MIN_PASSWORD_LENGTH = 8;
   var TIMEOUT_MS = 20000;
