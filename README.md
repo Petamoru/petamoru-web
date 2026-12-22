@@ -1,6 +1,14 @@
 # petamoru-web
 
-Petamoru’s static site (landing page, legal center and email confirmation page) is served by GitHub Pages at `petamoru.com`. It uses plain HTML and shared CSS. Inter and Nunito Sans are self-hosted under the SIL Open Font License. The logo, favicon and touch icon in `img/` are cut from the app's launcher icon. The app screens in `img/screens/` (English, used by `/`) and `img/screens/es/` (Spanish, used by `/es/`) are the Mugshot preview references of the app repo (`client/feature/*/impl/src/androidHostTest/snapshots/images`), in light and dark; the Spanish ones are frozen copies recorded before the app became English-first; replace them once the app repo records Spanish Mugshot references (follow-up of ADR-0033). The landing (`landing.css`, `landing.js`) draws the Pixel and iPhone frames in CSS; its animations run only without a reduced-motion preference, and sections reveal once when they enter the viewport. Every page follows the system theme and has a light/dark toggle (`theme.js`): the override is stored in `localStorage` and applied to `<meta name="color-scheme">` by an inline script in each `<head>`; images that change with the theme use the `only-light` and `only-dark` classes. Below 48rem, `nav.js` moves the navigation, language switch and theme toggle into a side drawer opened from the header.
+Petamoru’s static site (landing page, legal center and email confirmation page) is served by GitHub Pages at `petamoru.com`. It uses plain HTML, CSS and JavaScript, with no build step and no third-party requests. Outfit is self-hosted under the SIL Open Font License.
+
+- `site.css` and `site.js` are shared by every page (header, menu, footer, legal and status pages). `landing.css` and `landing.js` are only for the landing. The header and footer are repeated in each page: change them in all of them.
+- `line.js` animates the one-line animals: the line bends into an animal and, where the group has `data-cycle`, keeps turning into the next one. The HTML already contains a finished drawing, which is what people see without JavaScript or with reduced motion.
+- `legal.js` switches between the legal pages by replacing only their text, so the header and the line do not reload; without it the tabs are ordinary links. It also marks the section being read in the index, which on narrow screens is a bar fixed under the header.
+- The site has a single light appearance; there is no dark theme.
+- The symbol is the one approved for the app (Petamoru/petamoru#1952): the full drawing in the header, footer and `apple-touch-icon.png`, and the simplified one (E-Small) in `icon.svg` and `favicon.png`.
+- `img/app/en/` and `img/app/es/` are captures of the real app on a phone with a test account.
+- `img/logo.png`, `img/logo-dark.png`, `img/email-icon.png` and `img/email-icon-dark.png` are not used by any page, but the Supabase Auth emails load them from here (`backend/supabase/templates` in the app repo): do not remove or rename them.
 
 | Page | English (default) | Spanish | Source files |
 | --- | --- | --- | --- |
@@ -13,7 +21,7 @@ Petamoru’s static site (landing page, legal center and email confirmation page
 | Password reset | `/reset-password` | `/es/reset-password` | `reset-password.html`, `es/reset-password.html`, `reset-password.js` |
 | Invite link | `/join/<CODE>` | (Spanish only) | `404.html`, `join.js` |
 
-The privacy and terms paths are the URLs the app links to (CA-1.2.2 of the app spec), so they must not change. `/email-confirmed` is where the sign-up confirmation email of Supabase Auth redirects: it must stay in the Auth redirect allow-list of each Supabase project. It switches to Spanish when the browser prefers it (unless `?lang=en`), shows the expired-link message when the URL carries `error` or `error_code`, and removes the query and fragment from the address bar. GitHub Pages serves the documents at extensionless URLs. Language selection links to the equivalent page. Keep both versions, their section IDs, dates, and language alternates in sync. The light and dark palettes follow the device preference.
+The privacy and terms paths are the URLs the app links to (CA-1.2.2 of the app spec), so they must not change. `/email-confirmed` is where the sign-up confirmation email of Supabase Auth redirects: it must stay in the Auth redirect allow-list of each Supabase project. It switches to Spanish when the browser prefers it (unless `?lang=en`), shows the expired-link message when the URL carries `error` or `error_code`, and removes the query and fragment from the address bar. GitHub Pages serves the documents at extensionless URLs. Language selection links to the equivalent page. Keep both versions, their section IDs, dates, and language alternates in sync.
 
 `/reset-password?token_hash=…&type=recovery` is where the reset email of Supabase Auth links (app spec CA-1.2.3, ADR-0040). The app will open it as an App Link (Petamoru/petamoru#2134); the page is for computers and phones without the app. The token works once and email scanners open links, so nothing is sent on load: `reset-password.js` calls the Auth REST API (`/verify`, `/user`, `/logout`) only when the user saves the password. The staging and production emails share the same link, so it asks production first and staging only if production does not know the token. Both URLs and publishable keys are at the top of the script and must be updated if a project or key changes. It switches to Spanish like `/email-confirmed`, keeping the token.
 
@@ -23,7 +31,7 @@ The privacy and terms paths are the URLs the app links to (CA-1.2.2 of the app s
 
 From the repository root, run `python -m http.server 8000`. Use the source filenames for direct local access because Python’s default server does not resolve extensionless URLs. To exercise navigation, use a static preview server that resolves an extensionless request to the corresponding `.html` file, as GitHub Pages does.
 
-Check the fourteen paths, reciprocal language links and section links. At narrow widths, expand the “On this page” menu and test keyboard scrolling in each table. At desktop widths, check the sticky index. Test focus visibility and both system themes.
+Check the fourteen paths, reciprocal language links and section links. At narrow widths, open the index bar under the header and test keyboard scrolling in each table. At desktop widths, check the sticky index. Switch between the legal tabs and use the back button. Test focus visibility, reduced motion and the pages without JavaScript.
 
 ## Validation before publication
 
