@@ -36,6 +36,7 @@
   --accent-soft: light-dark(#ffdbcf, #4d2418);
   --green: light-dark(#3f6c4d, #a6d4b0);
   --green-soft: light-dark(#d7ecd9, #1f3a27);
+  --error: light-dark(#ba1a1a, #ffb4ab);
   --amber: light-dark(#7a5a00, #f3d27a);
   --amber-soft: light-dark(#fbe7a8, #4a3a10);
   --shadow-color: light-dark(#5a3424, #000);
@@ -668,6 +669,41 @@ th, tbody tr:nth-child(even) { background: var(--surface); }
 }
 
 .status-icon.warning { background: var(--muted); }
+.status-card h1:focus { outline: none; }
+
+.password-form { display: grid; gap: 0.5rem; margin-block-start: 1.5rem; text-align: start; }
+.password-form label { font-weight: 700; }
+.password-form .password-toggle { display: flex; align-items: center; gap: 0.6rem; min-height: 3rem; font-weight: 400; }
+.password-form .password-toggle input { width: 1.25rem; height: 1.25rem; margin: 0; }
+.password-form p { margin: 0; }
+
+#new-password {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--muted);
+  border-radius: 0.75rem;
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+}
+
+#new-password[aria-invalid="true"] { border-color: var(--error); }
+.form-error { color: var(--error); font-weight: 600; }
+
+#save-password {
+  min-height: 3rem;
+  padding: 0.7rem 1.5rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+#save-password:disabled { opacity: 0.6; cursor: progress; }
 
 @media (min-width: 48rem) {
   .header-layout { grid-template-columns: 1fr auto auto; }
