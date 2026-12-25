@@ -36,5 +36,5 @@ Check the fourteen paths, reciprocal language links and section links. At narrow
 ## Validation before publication
 
 - Confirm that `privacy@petamoru.com` receives mail and how ownership of an account is verified for deletion requests sent by email.
-- Retention periods match the backend's scheduled jobs (`backend/supabase/migrations` in the app repo: guests 30 days, notification tokens 60 days, invitation codes and failed attempts 24 hours, join requests 7 days). Update both languages whenever those jobs change.
+- Retention periods match the backend's scheduled jobs (`backend/supabase/migrations` in the app repo: guests 13 months, notification tokens 60 days, invitation codes and failed attempts 24 hours, join requests 7 days). Update both languages whenever those jobs change.
 - Check in the Firebase console that Crashlytics keeps reports for 90 days.
