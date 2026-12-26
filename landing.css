@@ -1389,7 +1389,7 @@
   position: relative;
   overflow: hidden;
   color: #fff;
-  height: 1000px;
+  height: max(1000px, 1000px + (100vw - 1920px) * 0.22);
   background: linear-gradient(#14163f, #2f2c74 38%, #65509a 64%, #a9799f 80%);
 }
 .end .land {
