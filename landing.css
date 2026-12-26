@@ -37,33 +37,13 @@
   margin: 22px auto 30px;
 }
 .store {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  height: 58px;
-  padding: 0 28px 0 22px;
-  border-radius: 29px;
-  background: #fff;
-  color: var(--ink);
-  font-weight: 500;
+  display: block;
+  width: max-content;
+  margin: 0 auto;
 }
-.store:hover {
-  background: #e6e9ff;
-  text-decoration: none;
-}
-.store svg {
-  width: 24px;
-  height: 24px;
-}
-.store {
-  white-space: nowrap;
-}
-@media (max-width: 350px) {
-  .store {
-    font-size: 1rem;
-    padding: 0 20px 0 16px;
-    gap: 9px;
-  }
+.store img {
+  width: auto;
+  height: 64px;
 }
 .phone {
   --r: 52px;
