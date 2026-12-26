@@ -47,6 +47,10 @@
   color: var(--ink);
   font-weight: 500;
 }
+.store:hover {
+  background: #e6e9ff;
+  text-decoration: none;
+}
 .store svg {
   width: 24px;
   height: 24px;
