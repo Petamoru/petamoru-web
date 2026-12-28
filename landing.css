@@ -1752,7 +1752,7 @@
     top: 650px;
   }
 
-  html.es-browser .trio {
+  html.es-browser:not(.android) .trio {
     top: 710px;
   }
   html:not(.android) .end {
