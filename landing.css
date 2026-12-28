@@ -45,6 +45,14 @@
   width: auto;
   height: 64px;
 }
+.say p.iphone {
+  font-size: 1rem;
+  margin: 14px auto 0;
+  text-shadow: 0 1px 6px rgb(20 14 52/0.55);
+}
+.android .say p.iphone {
+  display: none;
+}
 .phone {
   --r: 52px;
   position: relative;
@@ -1723,5 +1731,13 @@
   }
   .js path {
     stroke-dashoffset: 0 !important;
+  }
+}
+@media (max-width: 374px) {
+  html:not(.android) .trio {
+    top: 650px;
+  }
+  html:not(.android) .end {
+    height: 920px;
   }
 }

@@ -23,6 +23,7 @@
     <script src="/line.js" defer blocking="render"></script>
     <script>
       document.documentElement.classList.add('js');
+      if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
     </script>
   </head>
   <body>
@@ -192,6 +193,7 @@
         <a class="store" href="https://play.google.com/store/apps/details?id=com.petamoru"
           ><img width="239" height="71" src="/img/google-play-en.svg" alt="Get it on Google Play"
         /></a>
+        <p class="iphone">Petamoru is not on iPhone yet. You need an Android phone to join.</p>
       </div>
       <div class="trio">
         <div class="phone side a">
@@ -1225,6 +1227,7 @@
         <a class="store" href="https://play.google.com/store/apps/details?id=com.petamoru"
           ><img width="239" height="71" src="/img/google-play-en.svg" alt="Get it on Google Play"
         /></a>
+        <p class="iphone">Petamoru is not on iPhone yet. You need an Android phone to join.</p>
       </div>
     </div>
     <footer>
