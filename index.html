@@ -12,6 +12,17 @@
     <link rel="alternate" hreflang="en" href="https://petamoru.com/" />
     <link rel="alternate" hreflang="es" href="https://petamoru.com/es/" />
     <link rel="alternate" hreflang="x-default" href="https://petamoru.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Petamoru" />
+    <meta property="og:title" content="Petamoru · Pet care, shared" />
+    <meta property="og:description" content="Have you given the pill yet? Leaving your pet with someone? Everyone sees what has already been done." />
+    <meta property="og:url" content="https://petamoru.com/" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:image" content="https://petamoru.com/img/og/en.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Have you given the pill yet? Leaving your pet with someone? Petamoru" />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#2E3182" />
     <link rel="icon" href="/img/icon.svg" type="image/svg+xml" />
     <link rel="icon" href="/img/favicon.png" type="image/png" sizes="96x96" />
@@ -24,6 +35,7 @@
     <script>
       document.documentElement.classList.add('js');
       if (/Android/i.test(navigator.userAgent)) document.documentElement.classList.add('android');
+      if (/^es\b/i.test((navigator.languages && navigator.languages[0]) || navigator.language)) document.documentElement.classList.add('es-browser');
     </script>
   </head>
   <body>
@@ -188,8 +200,9 @@
         </g>
       </svg>
       <div class="say">
-        <h1><span>Your pets’ care, </span><span>shared with everyone </span><span>who looks after them</span></h1>
-        <p>When someone gives the pill, everyone knows, and nobody gives it twice.</p>
+        <a class="spanish" href="/es/" lang="es" hreflang="es">Ver en español</a>
+        <h1><span>Have you given the pill yet? </span><span>Leaving your pet with someone?</span></h1>
+        <p>Everyone who looks after your pet sees what has been done and who did it, so nobody gives the pill twice.</p>
         <a class="store" href="https://play.google.com/store/apps/details?id=com.petamoru"
           ><img width="239" height="71" src="/img/google-play-en.svg" alt="Get it on Google Play"
         /></a>

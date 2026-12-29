@@ -8,6 +8,9 @@ Petamoru’s static site (landing page, legal center and email confirmation page
 - The site has a single light appearance; there is no dark theme.
 - The symbol is the one approved for the app (Petamoru/petamoru#1952): the full drawing in the header, footer and `apple-touch-icon.png`, and the simplified one (E-Small) in `icon.svg` and `favicon.png`.
 - The landing says next to both store buttons that the app is not on iPhone yet. The line is in the HTML and hidden on Android by the inline script in the head.
+- `/`, `/es/` and `404.html` carry Open Graph tags for link previews, with the 1200 × 630 images `img/og/en.jpg`, `img/og/es.jpg` and `img/og/join.jpg`. The invitation preview is the same for every code: neither its text nor its image may name a household, a person or a pet, so it has no app capture. Its page answers with HTTP 404, as GitHub Pages serves `404.html`, and every other missing path shares its preview.
+- `/` shows “Ver en español” when the browser’s first language is Spanish; it never redirects. `/es/` is not affected.
+- `sitemap.xml` lists the pages that search engines may index, in both languages: add new ones there. `robots.txt` points to it.
 - `img/app/en/` and `img/app/es/` are captures of the real app on a phone with a test account.
 - `img/email/` holds the header of each Supabase Auth email (`backend/supabase/templates` in the app repo), and the emails also load `fonts/Outfit-Variable.woff2`: do not remove or rename them. `img/logo.png`, `img/logo-dark.png`, `img/email-icon.png` and `img/email-icon-dark.png` belong to the previous emails, which people may still open.
 
