@@ -35,7 +35,12 @@
       <h1>Te han invitado a un hogar</h1>
       <p>Abre Petamoru e introduce este código en <strong>«Unirme a un hogar»</strong>:</p>
       <p class="join-code" id="join-code"></p>
-      <p>Petamoru todavía no está en iPhone. Necesitas un Android para unirte.</p>
+      <p><button type="button" id="join-copy">Copiar código</button></p>
+      <p id="join-not-on-iphone">Petamoru todavía no está en iPhone. Necesitas un Android para unirte.</p>
+      <div id="join-on-iphone" hidden>
+        <p>Si tienes iPhone, instala Petamoru y vuelve a abrir este enlace, o escribe el código.</p>
+        <p><a id="join-app-store">Descargar en el App Store</a></p>
+      </div>
       <p><a id="join-store" href="https://play.google.com/store/apps/details?id=com.petamoru">Disponible en Google Play</a></p>
       <p class="status-note">Un administrador del hogar tendrá que aceptar tu solicitud. El código caduca a las 48 horas.</p>
     </section>
