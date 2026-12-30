@@ -501,6 +501,9 @@ main:focus {
   color: var(--ink);
   cursor: pointer;
 }
+#join-on-iphone {
+  margin-top: 14px;
+}
 #join-app-store,
 #join-store,
 #not-found a {
