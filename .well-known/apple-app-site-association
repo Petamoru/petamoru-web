@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["SJ22AA4TZ6.com.petamoru", "SJ22AA4TZ6.com.petamoru.debug"],
+        "components": [
+          { "/": "/join" },
+          { "/": "/join/*" },
+          { "/": "/reset-password" },
+          { "/": "/reset-password/" },
+          { "/": "/email-confirmed" }
+        ]
+      }
+    ]
+  }
+}

@@ -31,6 +31,15 @@ The privacy and terms paths are the URLs the app links to (CA-1.2.2 of the app s
 
 `/join/<CODE>` is the invite link the app shares (app spec CA-1.3.3, CA-1.3.12). GitHub Pages serves `404.html` for any path without a file, so `join.js` reads the code from the path: it accepts 8 characters (A–Z without I and O, 2–9), with or without the hyphen and in any case. On Android it redirects to `https://play.google.com/store/apps/details?id=com.petamoru&referrer=join%3DXXXX-XXXX`; anywhere else it shows the code, “Petamoru todavía no está en iPhone. Necesitas un Android para unirte.” and “Disponible en Google Play”; an invalid code shows an error. Any other missing path shows “Página no encontrada”. The page is Spanish only and has no analytics, cookies nor third-party scripts. The app opens `/join` as an App Link, so the page is only seen without the app. The contract lives in the app repo (`docs/release/join-page.md`).
 
+## App links
+
+The apps open some paths of this site instead of the browser, so these two files must be served over HTTPS with no redirect. `.nojekyll` makes GitHub Pages publish `.well-known`.
+
+- `.well-known/assetlinks.json` (Android).
+- `.well-known/apple-app-site-association` (iPhone, no extension): `/join`, `/join/*`, `/reset-password` and `/email-confirmed` for `com.petamoru` and `com.petamoru.debug`. Apple reads it through its own CDN, which can take up to a day to see a change.
+
+The invite page stops saying that Petamoru is not on iPhone when `APP_STORE_URL` in `join.js` is set.
+
 ## Preview
 
 From the repository root, run `python -m http.server 8000`. Use the source filenames for direct local access because Python’s default server does not resolve extensionless URLs. To exercise navigation, use a static preview server that resolves an extensionless request to the corresponding `.html` file, as GitHub Pages does.
