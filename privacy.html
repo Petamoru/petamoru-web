@@ -83,6 +83,7 @@
           <li><strong>If you sign up by email:</strong> your email address, display name and password. Only a password hash is stored.</li>
           <li><strong>If you sign in with Google:</strong> the email, name and Google account identifier Google provides with your authorisation.</li>
           <li>If you sign in with Google, we may also receive and keep the web address of your Google profile picture and, for a Google Workspace account, its domain. The app does not show them.</li>
+          <li><strong>If you sign in with Apple:</strong> your Apple account identifier, your email, or the private relay address if you hide it, and your name, if you share it.</li>
           <li><strong>If you use guest mode:</strong> a guest identifier without requiring you to sign up with an email address. That identifier can link data to your session, so guest mode does not guarantee anonymity.</li>
           <li>If you sign up by email or add an email to a guest account: whether your device is in Spanish, to write account emails in Spanish or English.</li>
         </ul>
@@ -140,19 +141,20 @@
             <tbody>
               <tr><td>Supabase, Inc.</td><td>Database, pet photo storage, authentication and account emails for verification and password recovery.</td><td>Servers in the European Union.</td></tr>
               <tr><td>Google (Firebase Cloud Messaging)</td><td>Delivers notifications to your device.</td><td>Google Ireland Ltd. and Google LLC (United States).</td></tr>
+              <tr><td>Apple (Apple Push Notification service)</td><td>Delivers notifications to iPhone and iPad.</td><td>Apple Distribution International Ltd. (Ireland) and Apple Inc. (United States).</td></tr>
               <tr><td>Google (Firebase Crashlytics)</td><td>App crash reports.</td><td>Google Ireland Ltd. and Google LLC (United States).</td></tr>
               <tr><td>GitHub, Inc.</td><td>Storage of the encrypted database backups.</td><td>United States.</td></tr>
             </tbody>
           </table>
         </div>
-        <p>If you sign in with Google, Google processes your sign-in data as an independent controller under its own <a href="https://policies.google.com/privacy?hl=en">privacy policy</a>.</p>
+        <p>If you sign in with Apple or Google, they process your sign-in data as independent controllers under their own privacy policies: <a href="https://www.apple.com/legal/privacy/en-ww/">Apple</a> and <a href="https://policies.google.com/privacy?hl=en">Google</a>.</p>
         <h3>Transfers outside the EEA</h3>
-        <p>Some providers may process data in the United States or other countries outside the European Economic Area. Google LLC is certified under the EU-U.S. Data Privacy Framework. Other transfers, including any by Supabase and GitHub, rely on the Standard Contractual Clauses approved by the European Commission. You can email us for a copy of the applicable safeguards.</p>
+        <p>Some providers may process data in the United States or other countries outside the European Economic Area. Google LLC is certified under the EU-U.S. Data Privacy Framework. Other transfers, including any by Supabase, GitHub and Apple, rely on the Standard Contractual Clauses approved by the European Commission. You can email us for a copy of the applicable safeguards.</p>
         <p>We don’t sell your data or share it for advertising. We may disclose data to authorities when required by law.</p>
 
         <h2 id="retention">5. How long we keep your data</h2>
         <ul>
-          <li><strong>Account:</strong> account data is kept while you maintain the account. See the <a href="/delete-account">deletion page</a> for what account deletion covers.</li>
+          <li><strong>Account:</strong> account data is kept while you maintain the account. See the <a href="/delete-account">deletion page</a> for what account deletion covers. If Apple is the only way you sign in, deleting your account also revokes Petamoru’s access to your Apple account.</li>
           <li><strong>Shared household records:</strong> if you delete your account, your entries in households with other members are retained to preserve the pets’ care history. They appear under “Former member” instead of your name. People who took part in the household may still recognise you from the context or the entries themselves. Households where you were the only member are included in account deletion.</li>
           <li><strong>Guest mode:</strong> a guest that has not used the app for 13 months is deleted automatically, together with its household.</li>
           <li><strong>Notification tokens:</strong> deleted when they have not been refreshed for 60 days, or as soon as the notification service reports them as invalid.</li>
