@@ -23,7 +23,10 @@
   var copy = document.getElementById("join-copy");
   if (navigator.clipboard) {
     copy.addEventListener("click", function () {
-      navigator.clipboard.writeText(formatted).then(function () { copy.textContent = "Código copiado"; });
+      navigator.clipboard.writeText(formatted).then(
+        function () { copy.textContent = "Código copiado"; },
+        function () { copy.textContent = "No se ha podido copiar: escribe el código"; }
+      );
     });
   } else {
     copy.parentNode.hidden = true;

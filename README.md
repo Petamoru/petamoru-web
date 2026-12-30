@@ -36,7 +36,7 @@ The privacy and terms paths are the URLs the app links to (CA-1.2.2 of the app s
 The apps open some paths of this site instead of the browser, so these two files must be served over HTTPS with no redirect. `.nojekyll` makes GitHub Pages publish `.well-known`.
 
 - `.well-known/assetlinks.json` (Android).
-- `.well-known/apple-app-site-association` (iPhone, no extension): `/join`, `/join/*`, `/reset-password` and `/email-confirmed` for `com.petamoru` and `com.petamoru.debug`. Apple reads it through its own CDN, which can take up to a day to see a change.
+- `.well-known/apple-app-site-association` (iPhone, no extension): `/join`, `/join/*`, `/reset-password` (with or without a trailing slash) and `/email-confirmed` for `com.petamoru` and `com.petamoru.debug`. Apple reads it through its own CDN, which can take up to a day to see a change.
 
 The invite page stops saying that Petamoru is not on iPhone when `APP_STORE_URL` in `join.js` is set.
 
